@@ -11,6 +11,10 @@ cask "fastswap" do
 
   app "FastSwap.app"
 
+  postflight do
+    system_command "xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/FastSwap.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/com.sebablamey.fastswap.plist",
   ]
